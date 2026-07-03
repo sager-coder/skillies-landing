@@ -144,8 +144,8 @@ export default function WhySkilliesIsDifferent() {
             className="sk-font-body mt-10 space-y-3 text-sk-ink60"
             style={{ fontSize: "1.25rem", lineHeight: 1.5 }}
           >
-            <p>AiSensy is ₹3,200/month. We&rsquo;re <span className="font-bold text-sk-ink">₹40,000+/month.</span></p>
-            <p>You&rsquo;re not paying for a tool; you&rsquo;re paying for a moat.</p>
+            <p>Self-serve from <span className="font-bold text-sk-ink">₹2,999/month</span> — or Done-for-you, for owners who never want to touch a dashboard.</p>
+            <p>Either way, you&rsquo;re not paying for a tool; you&rsquo;re paying for a moat.</p>
             <p className="text-sk-ink40 text-sm tracking-wide">Each capability below is why Skillies is a worker, not a router.</p>
           </motion.div>
         </div>

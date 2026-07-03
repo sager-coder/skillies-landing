@@ -1,8 +1,13 @@
 /**
- * Skillies pricing engine · single source of truth (v3 · founding tiers).
+ * Skillies pricing engine · DONE-FOR-YOU lane only (v3 · founding tiers).
+ *
+ * This file prices the sales-led "Done-for-you" concierge lane — we build,
+ * train and run the Skillie for the client. The primary SELF-SERVE lane
+ * (credit ladder, 1 credit = 1 AI reply = ₹1, plans from ₹2,999/mo, no setup
+ * fee) lives on agents.skillies.ai/pricing and is NOT priced here.
  *
  * Used by:
- *   1. /pricing interactive calculator UI (client + server)
+ *   1. /pricing Done-for-you calculator UI (client + server)
  *   2. WhatsApp scoping agent's calculate_quote() webhook tool
  *
  * Model (founder ruling, Jun 2026):
