@@ -6,12 +6,15 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type Link = { href: string; label: string };
 
+// One company, three surfaces: skillies.ai (brand + verticals),
+// agents.skillies.ai (the product), voice.skillies.ai (the voice API).
+// The nav sells exactly that — legacy side-projects (/tools, /skillies-school)
+// keep their URLs but stay out of the primary structure.
 const LINKS: Link[] = [
   { href: "/", label: "Home" },
   { href: "/for", label: "For Business" },
-  { href: "/tools", label: "Tools" },
+  { href: "https://voice.skillies.ai", label: "Voice" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/skillies-school", label: "Skillies School" },
 ];
 
 // When the user clicks a link that points to "/", scroll to top.
