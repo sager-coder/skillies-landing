@@ -17,16 +17,25 @@
  *   - "Rules"             (no matching section currently on this page)
  */
 import TopNav from "@/components/design/TopNav";
-import HeroBlockV2 from "@/components/skillies/HeroBlockV2";
+// Skillie Glass hero + final CTA — the brand design system ported from
+// agents.skillies.ai/edtech, so all three surfaces share one character.
+import { GlassHero, GlassFinalCTA } from "@/components/design/GlassSkillie";
+// Focused 3-vertical Glass block (EdTech / Retail / Agencies) — replaces the
+// old 8-card editorial VerticalGrid so the homepage reads as one platform.
+import { GlassVerticals } from "@/components/design/GlassVerticals";
 // ===== Removed Section: Agent in Action =====
 // import AgentInAction from "@/components/skillies/AgentInAction";
 // ===== Removed Section: Economics =====
 // import HumansVsAgent from "@/components/skillies/HumansVsAgent";
-import WhySkilliesIsDifferent from "@/components/design/WhySkilliesIsDifferent";
-import VerticalGrid from "@/components/design/VerticalGrid";
+// ===== Removed Section: Why-Different (old editorial style, off the Glass
+//       system + healthcare-specific copy); restore once redesigned. =====
+// import WhySkilliesIsDifferent from "@/components/design/WhySkilliesIsDifferent";
+// ===== Removed Section: old 8-card VerticalGrid (superseded by GlassVerticals) =====
+// import VerticalGrid from "@/components/design/VerticalGrid";
 // ===== Removed Section: The Process =====
 import B2BHowItWorks from "@/components/design/B2BHowItWorks";
-import BookCallCTA from "@/components/skillies/BookCallCTA";
+// ===== Removed Section: Book-a-call close (replaced by GlassFinalCTA) =====
+// import BookCallCTA from "@/components/skillies/BookCallCTA";
 import RevealOnScroll from "@/components/skillies/RevealOnScroll";
 import FooterEditorial from "@/components/design/FooterEditorial";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -35,7 +44,7 @@ export default function Home() {
   return (
     <main className="relative">
       <TopNav />
-      <HeroBlockV2 />
+      <GlassHero />
 
       {/* ===== Removed Section: Agent in Action ===== */}
       {/* <AgentInAction /> */}
@@ -43,8 +52,7 @@ export default function Home() {
       {/* ===== Removed Section: Economics ===== */}
       {/* <HumansVsAgent /> */}
 
-      <WhySkilliesIsDifferent />
-      <VerticalGrid />
+      <GlassVerticals />
 
       {/* <RevealOnScroll>
         <B2BHowItWorks />
@@ -54,10 +62,7 @@ export default function Home() {
           No "Rules" section is currently mounted on this page; placeholder
           left here so the intent is documented if/when one is added. */}
 
-      <BookCallCTA
-        heading="One conversation. We'll know if it's a fit."
-        note="30 minutes with Ehsan, founder of Skillies. We scope your vertical, your volumes, the integrations that matter, and you leave with a clear quote — not a brochure."
-      />
+      <GlassFinalCTA />
       <FooterEditorial />
       <WhatsAppButton />
     </main>
