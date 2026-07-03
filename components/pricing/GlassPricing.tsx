@@ -21,7 +21,7 @@ const PLANS = [
     period: "pay as you go",
     blurb: "Build your Skillie, connect WhatsApp, and pay per conversation from a prepaid wallet.",
     features: [
-      "1 AI agent · 1 WhatsApp number",
+      "Unlimited AI agents · 1 WhatsApp number",
       "Full agent builder + sandbox",
       "Wallet top-ups via UPI / Razorpay",
       "1 credit = 1 AI reply = ₹1",
@@ -37,7 +37,7 @@ const PLANS = [
     blurb: "For one busy WhatsApp number that should never miss an enquiry.",
     features: [
       "3,000 credits included",
-      "1 AI agent · 1 WhatsApp number",
+      "Unlimited AI agents · 1 WhatsApp number",
       "3 team seats",
       "No setup fee, no contract",
     ],
@@ -52,7 +52,7 @@ const PLANS = [
     blurb: "For businesses running real volume — more agents, more numbers, the smartest brain.",
     features: [
       "15,000 credits included",
-      "3 AI agents · 3 WhatsApp numbers",
+      "Unlimited agents · 3 WhatsApp numbers",
       "7 team seats",
       "Premium reasoner unlocked",
     ],
@@ -67,7 +67,7 @@ const PLANS = [
     blurb: "For multi-brand operations and agencies running Skillies for clients.",
     features: [
       "40,000 credits included",
-      "10 AI agents · 10 WhatsApp numbers",
+      "Unlimited agents · 10 WhatsApp numbers",
       "20 team seats",
       "Priority support",
     ],
