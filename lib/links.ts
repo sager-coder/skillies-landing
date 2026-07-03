@@ -38,14 +38,32 @@ export const AGENTS_LIVE = false;
 /** Live self-serve app — the "Start free / set up your agent" CTA destination. */
 export const AGENTS_SIGNUP_URL = `${AGENTS_BASE}/login`;
 
+/**
+ * The agents app uses its own vertical taxonomy (13 root slugs). Four of our
+ * landing slugs don't exist there and map to the closest live vertical —
+ * the app also 301s these server-side, but linking the real slug directly
+ * keeps the printed address honest and skips the redirect hop.
+ */
+const AGENTS_SLUG_MAP: Record<string, string> = {
+  coaching: "edtech",
+  interiors: "home-services",
+  hajj: "study-abroad",
+  insurance: "professional-services",
+};
+
+/** The slug this vertical lives at on agents.skillies.ai. */
+export function agentsSlugForVertical(slug: string): string {
+  return AGENTS_SLUG_MAP[slug] ?? slug;
+}
+
 /** Visible "address" we print on each vertical card (always the subdomain). */
 export function agentAddressForVertical(slug: string): string {
-  return `agents.skillies.ai/${slug}`;
+  return `agents.skillies.ai/${agentsSlugForVertical(slug)}`;
 }
 
 /** Where a vertical card actually navigates (subdomain when live, else internal). */
 export function agentUrlForVertical(slug: string): string {
-  return AGENTS_LIVE ? `${AGENTS_BASE}/${slug}` : `/for/${slug}`;
+  return AGENTS_LIVE ? `${AGENTS_BASE}/${agentsSlugForVertical(slug)}` : `/for/${slug}`;
 }
 
 /**
