@@ -17,7 +17,9 @@
  *   - "Rules"             (no matching section currently on this page)
  */
 import TopNav from "@/components/design/TopNav";
-import HeroBlockV2 from "@/components/skillies/HeroBlockV2";
+// Skillie Glass hero + final CTA — the brand design system ported from
+// agents.skillies.ai/edtech, so all three surfaces share one character.
+import { GlassHero, GlassFinalCTA } from "@/components/design/GlassSkillie";
 // ===== Removed Section: Agent in Action =====
 // import AgentInAction from "@/components/skillies/AgentInAction";
 // ===== Removed Section: Economics =====
@@ -26,7 +28,8 @@ import WhySkilliesIsDifferent from "@/components/design/WhySkilliesIsDifferent";
 import VerticalGrid from "@/components/design/VerticalGrid";
 // ===== Removed Section: The Process =====
 import B2BHowItWorks from "@/components/design/B2BHowItWorks";
-import BookCallCTA from "@/components/skillies/BookCallCTA";
+// ===== Removed Section: Book-a-call close (replaced by GlassFinalCTA) =====
+// import BookCallCTA from "@/components/skillies/BookCallCTA";
 import RevealOnScroll from "@/components/skillies/RevealOnScroll";
 import FooterEditorial from "@/components/design/FooterEditorial";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -35,7 +38,7 @@ export default function Home() {
   return (
     <main className="relative">
       <TopNav />
-      <HeroBlockV2 />
+      <GlassHero />
 
       {/* ===== Removed Section: Agent in Action ===== */}
       {/* <AgentInAction /> */}
@@ -54,10 +57,7 @@ export default function Home() {
           No "Rules" section is currently mounted on this page; placeholder
           left here so the intent is documented if/when one is added. */}
 
-      <BookCallCTA
-        heading="One conversation. We'll know if it's a fit."
-        note="30 minutes with Ehsan, founder of Skillies. We scope your vertical, your volumes, the integrations that matter, and you leave with a clear quote — not a brochure."
-      />
+      <GlassFinalCTA />
       <FooterEditorial />
       <WhatsAppButton />
     </main>
