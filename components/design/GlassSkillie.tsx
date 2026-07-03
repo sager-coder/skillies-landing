@@ -142,7 +142,8 @@ export function GlassFinalCTA() {
 
 // Ported subset of the agents app's glassStyles — hero + final CTA only,
 // scoped under .gh so nothing leaks into the landing's other sections.
-const glassHomeStyles = `
+// Exported so sibling Glass surfaces (pricing) reuse the same vocabulary.
+export const glassHomeStyles = `
 .gh{
   --accent:#d9342b;--accent-ink:#9c231b;--aura-glow:rgba(217,52,43,0.42);--play:running;
   position:relative;color:#1a1714;font-family:var(--g-body),system-ui,sans-serif;
