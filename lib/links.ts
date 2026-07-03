@@ -38,6 +38,10 @@ export const AGENTS_LIVE = false;
 /** Live self-serve app — the "Start free / set up your agent" CTA destination. */
 export const AGENTS_SIGNUP_URL = `${AGENTS_BASE}/login`;
 
+/** Live self-serve credit-ladder pricing page (not a per-vertical route, so not
+ *  gated by AGENTS_LIVE — it works today, same as AGENTS_SIGNUP_URL). */
+export const AGENTS_PRICING_URL = `${AGENTS_BASE}/pricing`;
+
 /**
  * The agents app uses its own vertical taxonomy (13 root slugs). Four of our
  * landing slugs don't exist there and map to the closest live vertical —

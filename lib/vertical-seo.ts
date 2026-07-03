@@ -38,7 +38,7 @@ export const VERTICAL_SEO: Record<string, VerticalSeoPack> = {
       },
       {
         "q": "How much does it cost?",
-        "a": "Setup is a flat ₹25,000 (₹1,20,000 build value, founding-client price). Monthly is by conversation volume — from ₹9,999/mo (Starter) — and every plan includes the full feature set: a custom-trained agent for your inventory, CRM lead routing, floor-plan auto-send, and the 30-day follow-up sequence."
+        "a": "Two ways: self-serve from ₹2,999/mo with 3,000 AI replies at agents.skillies.ai (no setup fee, no contract), or Done-for-you where we build, train and run it for you — flat ₹25,000 founding setup plus monthly from ₹9,999 by conversation volume. The Done-for-you build includes a custom-trained agent for your inventory, CRM lead routing, floor-plan auto-send, and the 30-day follow-up sequence."
       },
       {
         "q": "What languages can it handle?",
@@ -83,7 +83,7 @@ export const VERTICAL_SEO: Record<string, VerticalSeoPack> = {
       },
       {
         "q": "How much does it cost?",
-        "a": "Setup is a flat ₹25,000 (₹1,20,000 build value, founding-client price), and you can cancel any month. Monthly is by conversation volume — from ₹9,999/mo (Starter, up to 3,000 conversations) to ₹19,999 and ₹34,999 — and every plan ships the full feature set."
+        "a": "Two ways: self-serve from ₹2,999/mo with 3,000 AI replies at agents.skillies.ai (no setup fee, no contract), or Done-for-you where we build, train and run it for you — flat ₹25,000 founding setup plus monthly from ₹9,999 by conversation volume. Either way you can cancel any month."
       },
       {
         "q": "How fast can it go live, and do I need a developer?",
@@ -116,7 +116,7 @@ export const VERTICAL_SEO: Record<string, VerticalSeoPack> = {
     "faqs": [
       {
         "q": "How much does the Skillies retail agent cost?",
-        "a": "Setup is a flat ₹25,000 (₹1,20,000 build value, founding-client price), and you can cancel any month. Monthly is by conversation volume, from ₹9,999/mo (Starter), and the price follows the tier you land on as your order volume grows — every plan includes the full feature set."
+        "a": "Two ways: self-serve from ₹2,999/mo with 3,000 AI replies at agents.skillies.ai (no setup fee, no contract), or Done-for-you where we build, train and run it for you — flat ₹25,000 founding setup plus monthly from ₹9,999, following the volume tier your orders land on. Either way you can cancel any month."
       },
       {
         "q": "Which languages does it speak?",
@@ -169,7 +169,7 @@ export const VERTICAL_SEO: Record<string, VerticalSeoPack> = {
       },
       {
         "q": "How much does it cost?",
-        "a": "Setup is a flat ₹25,000 (₹1,20,000 build value, founding-client price). Monthly is by conversation volume — from ₹9,999/mo (Starter) — and every plan includes the full feature set. It's custom-trained on your partner-university list, intake calendars and fees."
+        "a": "Two ways: self-serve from ₹2,999/mo with 3,000 AI replies at agents.skillies.ai (no setup fee, no contract), or Done-for-you where we build, train and run it for you — flat ₹25,000 founding setup plus monthly from ₹9,999 by conversation volume. The Done-for-you build is custom-trained on your partner-university list, intake calendars and fees."
       },
       {
         "q": "Can it read documents, and how does compliance work?",
@@ -206,7 +206,7 @@ export const VERTICAL_SEO: Record<string, VerticalSeoPack> = {
       },
       {
         "q": "What does it cost?",
-        "a": "Setup is a flat ₹25,000 (₹1,20,000 build value, founding-client price). Monthly is by conversation volume — from ₹9,999/mo (Starter) — and every plan includes the full feature set."
+        "a": "Two ways: self-serve from ₹2,999/mo with 3,000 AI replies at agents.skillies.ai (no setup fee, no contract), or Done-for-you where we build, train and run it for you — flat ₹25,000 founding setup plus monthly from ₹9,999 by conversation volume."
       },
       {
         "q": "How long is setup, and what is it trained on?",
@@ -247,7 +247,7 @@ export const VERTICAL_SEO: Record<string, VerticalSeoPack> = {
       },
       {
         "q": "What does it cost?",
-        "a": "Setup is a flat ₹25,000 (₹1,20,000 build value, founding-client price), and the monthly is by conversation volume — from ₹9,999/mo (Starter) — with every feature included. It's built for studios doing ₹5L–₹50L jobs."
+        "a": "Two ways: self-serve from ₹2,999/mo with 3,000 AI replies at agents.skillies.ai (no setup fee, no contract), or Done-for-you where we build, train and run it for you — flat ₹25,000 founding setup plus monthly from ₹9,999 by conversation volume. It's built for studios doing ₹5L–₹50L jobs."
       },
       {
         "q": "Which channels and integrations does it work with?",
@@ -288,7 +288,7 @@ export const VERTICAL_SEO: Record<string, VerticalSeoPack> = {
       },
       {
         "q": "How much does it cost?",
-        "a": "Setup is a flat ₹25,000 (₹1,20,000 build value, founding-client price). Monthly is by conversation volume — from ₹9,999/mo (Starter) — and every plan includes the full feature set."
+        "a": "Two ways: self-serve from ₹2,999/mo with 3,000 AI replies at agents.skillies.ai (no setup fee, no contract), or Done-for-you where we build, train and run it for you — flat ₹25,000 founding setup plus monthly from ₹9,999 by conversation volume."
       },
       {
         "q": "Does it integrate with Nusuk or the Saudi visa process?",
@@ -321,7 +321,7 @@ export const VERTICAL_SEO: Record<string, VerticalSeoPack> = {
     "faqs": [
       {
         "q": "How much does the Insurance WhatsApp agent cost?",
-        "a": "Setup is a flat ₹25,000 (₹1,20,000 build value, founding-client price), and monthly is by conversation volume — from ₹9,999/mo (Starter) — with every feature included. Razorpay and PayU are built in for premium collection."
+        "a": "Two ways: self-serve from ₹2,999/mo with 3,000 AI replies at agents.skillies.ai (no setup fee, no contract), or Done-for-you where we build, train and run it for you — flat ₹25,000 founding setup plus monthly from ₹9,999 by conversation volume. Razorpay and PayU are built in for premium collection."
       },
       {
         "q": "Which languages does it handle?",

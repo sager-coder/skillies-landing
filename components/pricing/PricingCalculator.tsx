@@ -1,5 +1,8 @@
 /**
- * /pricing interactive calculator (v3 · founding tiers).
+ * /pricing interactive calculator · DONE-FOR-YOU lane (v3 · founding tiers).
+ *
+ * Prices the sales-led concierge motion only — the self-serve credit ladder
+ * lives at agents.skillies.ai/pricing.
  *
  * Pick vertical → live conversation slider → capability list → live ₹ output.
  * 3 volume tiers (Starter / Growth / Pro → Custom), uniform ₹25k setup,
@@ -91,9 +94,9 @@ export default function PricingCalculator({ initialVertical }: Props) {
                 className="sk-font-body mb-4"
                 style={{ fontSize: "0.9375rem", color: "var(--sk-ink60)" }}
               >
-                One flat ₹25,000 setup for every industry — a ₹1.2 lakh build
-                at founding-client price. Pick yours so we tailor what gets
-                built.
+                Done-for-you: one flat ₹25,000 setup for every industry — a
+                ₹1.2 lakh build at founding-client price. Pick yours so we
+                tailor what gets built.
               </p>
               <div className="flex flex-wrap gap-2">
                 {allVerticals.map((v) => (
