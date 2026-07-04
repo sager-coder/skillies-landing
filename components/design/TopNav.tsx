@@ -1,5 +1,6 @@
 "use client";
 
+import { SurfaceSwitcher } from "./SurfaceSwitcher";
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -180,6 +181,7 @@ export default function TopNav({
           >
             <img src="/skillies-logo-transparent.png" alt="Skillies.AI" className="h-full w-auto object-contain transform scale-[3.2] md:scale-[2.5] origin-left pointer-events-none" />
           </a>
+          <SurfaceSwitcher current="skillies" />
 
           <div className="hidden md:flex items-center gap-10">
             {LINKS.map((l) => (
