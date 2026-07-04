@@ -109,8 +109,14 @@ const nextConfig: NextConfig = {
       // redirect here would 308 every lesson page back to the marketing
       // site, so it's deliberately gone. Restore only if you're retiring
       // /learn again.
-      { source: "/services", destination: "/for", permanent: true },
-      { source: "/services/:path*", destination: "/for", permanent: true },
+      { source: "/services", destination: "https://agents.skillies.ai/", permanent: true },
+      { source: "/services/:path*", destination: "https://agents.skillies.ai/", permanent: true },
+      // /for and /for/* RETIRED (founder, 2026-07-04): the product IS the
+      // "for business" destination. The agents app 301-chains /for/:slug ->
+      // /:slug -> renamed slugs (coaching->edtech etc.), so every old deep
+      // link still lands on a live vertical page.
+      { source: "/for", destination: "https://agents.skillies.ai/", permanent: true },
+      { source: "/for/:slug*", destination: "https://agents.skillies.ai/for/:slug*", permanent: true },
       // Instagram auto-DM PDF deliveries · the old /playbook and
       // /chatgpt-business landing pages were deleted in the B2B pivot
       // (44b07be) but the Instagram auto-reply flow is still sending

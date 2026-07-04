@@ -12,7 +12,7 @@ type Link = { href: string; label: string };
 // keep their URLs but stay out of the primary structure.
 const LINKS: Link[] = [
   { href: "/", label: "Home" },
-  { href: "/for", label: "For Business" },
+  { href: "https://agents.skillies.ai", label: "For Business" },
   { href: "https://voice.skillies.ai", label: "Voice" },
   { href: "/pricing", label: "Pricing" },
 ];
@@ -205,7 +205,7 @@ export default function TopNav({
           <div className="flex items-center gap-6">
             {signedIn === false && (
               <a
-                href="/login"
+                href="https://agents.skillies.ai/login"
                 className="hidden lg:block sk-font-meta text-[12px] font-semibold tracking-[0.1em] text-sk-ink opacity-60 transition-all duration-300 hover:opacity-100"
               >
                 Sign in
