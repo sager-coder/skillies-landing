@@ -1,6 +1,5 @@
 "use client";
 
-import { SurfaceSwitcher } from "./SurfaceSwitcher";
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -12,8 +11,7 @@ type Link = { href: string; label: string };
 // The nav sells exactly that — legacy side-projects (/tools, /skillies-school)
 // keep their URLs but stay out of the primary structure.
 const LINKS: Link[] = [
-  { href: "/", label: "Home" },
-  { href: "https://agents.skillies.ai", label: "For Business" },
+  { href: "https://agents.skillies.ai", label: "Agents" },
   { href: "https://voice.skillies.ai", label: "Voice" },
   { href: "/pricing", label: "Pricing" },
 ];
@@ -30,8 +28,10 @@ const scrollTopIfHome = (href: string) => {
 
 export default function TopNav({
   cta = {
-    href: "https://cal.com/sager-zmd4kl/30min",
-    label: "Book a call",
+    // Self-serve first: the nav CTA sends people into the product wizard.
+    // Book-a-call stays available in the hero + footer (the sales lane).
+    href: "https://agents.skillies.ai/login?next=%2Fdashboard%2Fagents%2Fonboarding",
+    label: "Build my Skillie — free",
   },
 }: {
   cta?: { href: string; label: string };
@@ -181,7 +181,6 @@ export default function TopNav({
           >
             <img src="/skillies-logo-transparent.png" alt="Skillies.AI" className="h-full w-auto object-contain transform scale-[3.2] md:scale-[2.5] origin-left pointer-events-none" />
           </a>
-          <SurfaceSwitcher current="skillies" />
 
           <div className="hidden md:flex items-center gap-10">
             {LINKS.map((l) => (
@@ -353,7 +352,7 @@ export default function TopNav({
                   href={cta.href}
                   className="flex items-center justify-between p-6 bg-sk-cream border border-sk-hairline rounded-2xl"
                 >
-                  <span className="sk-font-meta font-bold">Book a call</span>
+                  <span className="sk-font-meta font-bold">{cta.label}</span>
                   <span>↗</span>
                 </a>
               </motion.div>
