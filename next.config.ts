@@ -63,6 +63,20 @@ const LEARN_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  /**
+   * Keep the public tools same-origin. The Render service intentionally has a
+   * narrow CORS allowlist; proxying through this host lets both the KDP and
+   * Product Finder work on the School domain and its production fallback
+   * without widening that service to arbitrary browser origins.
+   */
+  async rewrites() {
+    return [
+      {
+        source: "/tool-api/:path*",
+        destination: "https://skillies-kdp-niche-finder.onrender.com/:path*",
+      },
+    ];
+  },
   async headers() {
     return [
       // Tighter set first — Next applies headers from the first matching

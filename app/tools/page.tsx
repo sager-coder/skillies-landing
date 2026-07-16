@@ -15,7 +15,7 @@ import FooterEditorial from "@/components/design/FooterEditorial";
 import KdpHeroScene from "@/components/tools/KdpHeroScene";
 
 export const metadata: Metadata = {
-  title: "Tools · Skillies AI",
+  title: { absolute: "Tools · Skillies AI" },
   description:
     "Tools that close the gap between guess and data. Skillies builds live-data tools for self-publishers, founders, and operators — starting with the KDP Niche Finder.",
 };

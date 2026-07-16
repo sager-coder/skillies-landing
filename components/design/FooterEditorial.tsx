@@ -1,203 +1,105 @@
 "use client";
 
 /**
- * FooterEditorial · the closing information block.
- * 
- * Visual uplift (v4):
- *  - Refined dark theme with subtle grain and radial gradients.
- *  - Modernized typography using brand tokens.
- *  - Improved grid layout for links and better hover states.
- *  - Premium "Hero CTA" block with shimmering buttons.
+ * Compact estate footer for the older Skillies pages that still share this
+ * application (tools, demos, guides and the retained portal surfaces).
+ *
+ * The previous footer was a second full-screen sales page. That made small
+ * utility and demo routes feel unrelated to the company, and left a large
+ * black void below otherwise warm paper pages. This version uses the same
+ * cream / forest / clay system as Skillies, Agents, Voice and School.
  */
-
-import React from "react";
-import { Grain } from "./Primitives";
-import Link from "next/link";
-import { motion } from "framer-motion";
-
-type Col = { kicker: string; items: Array<[string, string]> };
-
-const COLUMNS: Col[] = [
-  {
-    kicker: "For Business",
-    items: [
-      ["Skillies for Real Estate", "/for/real-estate"],
-      ["Skillies for Travels", "/for/hajj"],
-      ["Skillies for Study Abroad", "/for/study-abroad"],
-      ["Skillies for Coaching", "/for/coaching"],
-      ["Skillies for Modular Kitchen", "/for/interiors"],
-      ["Skillies for Retail / Kirana", "/for/retail"],
-    ],
-  },
-  {
-    kicker: "Pricing & Demos",
-    items: [
-      ["Interactive pricing calculator", "/pricing"],
-      ["Vertical chooser", "/for"],
-      ["Book a 30-min call", "https://cal.com/sager-zmd4kl/30min"],
-    ],
-  },
-  {
-    kicker: "Skillies School",
-    items: [
-      ["Amazon KDP methodology", "/skillies-school"],
-      ["₹8.7L from 63 books · the proof", "/skillies-school#proof"],
-      ["Sign in · Alumni portal", "/login"],
-    ],
-  },
-  {
-    kicker: "Company",
-    items: [
-      ["Built in Malappuram, Kerala", "/"],
-      ["Talk to Ehsan", "https://cal.com/sager-zmd4kl/30min"],
-      ["WhatsApp · ehsan@skillies.ai", "mailto:ehsan@skillies.ai"],
-    ],
-  },
-  {
-    kicker: "Legal",
-    items: [
-      ["Privacy Policy", "/privacy"],
-      ["User Data Deletion", "/data-deletion"],
-      ["Refund & Cancellation", "/refund"],
-      ["Terms of Service", "/terms"],
-    ],
-  },
-];
-
-const SOCIAL: Array<[string, string]> = [
-  ["Instagram · @skillies.ai", "https://instagram.com/skillies.ai"],
-  ["Book a 30-min call with Ehsan", "https://cal.com/sager-zmd4kl/30min"],
-  ["Email · ehsan@skillies.ai", "mailto:ehsan@skillies.ai"],
-];
-
 export default function FooterEditorial() {
   return (
-    <footer className="relative overflow-hidden bg-[#121212] py-24 md:py-32 px-6">
-      <Grain opacity={0.05} />
-      
-      {/* Background Glow */}
-      <div
-        aria-hidden
-        className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, rgba(217,52,43,0.1) 0%, transparent 70%)",
-        }}
-      />
-
-      <div className="sk-container relative z-10">
-        {/* Final CTA block */}
-        <div className="max-w-4xl">
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="sk-font-meta text-sk-red font-black tracking-[0.3em] uppercase mb-6"
-          >
-            § FINAL · READY TO SHIP?
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="sk-font-display text-white leading-[0.95] mb-8"
-            style={{ fontSize: "clamp(3rem, 8vw, 6rem)" }}
-          >
-            Tools don&rsquo;t sell. <br />
-            <span className="sk-font-display-italic text-sk-red">Workers do.</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="sk-font-body text-white/60 text-lg md:text-xl max-w-xl mb-12 leading-relaxed"
-          >
-            A 30-minute scoping call with Ehsan. No slides, no sales pressure. 
-            Just a clear route to your first AI worker.
-          </motion.p>
-          
-          <motion.div 
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-            className="flex flex-wrap gap-4"
-          >
-            <Link
-              href="https://cal.com/sager-zmd4kl/30min"
-              target="_blank"
-              className="sk-shimmer group relative inline-flex h-14 items-center gap-3 rounded-full bg-sk-red px-8 text-sm font-bold text-white shadow-xl shadow-sk-red/20 transition-all hover:scale-105"
-            >
-              Book a 30-min call
-              <span className="transition-transform group-hover:translate-x-1">→</span>
-            </Link>
-            <Link
-              href="/pricing"
-              className="inline-flex h-14 items-center rounded-full bg-white/5 border border-white/10 px-8 text-sm font-bold text-white transition-all hover:bg-white/10"
-            >
-              See pricing calculator
-            </Link>
-          </motion.div>
-        </div>
-
-        {/* Links Divider */}
-        <div className="my-24 md:my-32 h-[1px] bg-white/5" />
-
-        {/* Link Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-12 md:gap-8">
-          <div className="col-span-2 md:col-span-3 lg:col-span-1">
-            <Link href="/" className="sk-font-display text-2xl text-white font-black tracking-tighter block mb-6">
-              SKILLIES<span className="text-sk-red">.AI</span>
-            </Link>
-            <p className="sk-font-body text-xs text-white/40 leading-relaxed mb-6 max-w-xs">
-              We build AI workers for high-growth verticals and teach the next generation of 
-              AI-native students. Built with pride in Malappuram, Kerala.
+    <footer className="border-t border-[#FAF6EE]/15 bg-[#1F3A2E] text-[#FAF6EE]">
+      <section className="bg-[#C4442A]">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-7 px-5 py-12 sm:flex-row sm:items-center sm:px-8">
+          <div>
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#FAF6EE]/65">
+              One Skillies · three useful surfaces
             </p>
-            <div className="space-y-2">
-              {SOCIAL.map(([label, href]) => (
-                <Link 
-                  key={href} 
-                  href={href} 
-                  className="block sk-font-meta text-[10px] text-white/30 font-black uppercase tracking-widest hover:text-sk-red transition-colors"
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
+            <h2 className="mt-3 max-w-3xl font-[family-name:var(--font-instrument-serif)] text-4xl leading-none tracking-[-0.035em] sm:text-5xl">
+              Agents for the work. Voice for the words. School for the craft.
+            </h2>
           </div>
+          <a
+            href="https://agents.skillies.ai/login?next=%2Fdashboard%2Fagents%2Fonboarding"
+            className="shrink-0 rounded-lg bg-[#FAF6EE] px-5 py-3 text-sm font-semibold text-[#1F3A2E] shadow-[4px_4px_0_#1F3A2E] transition-transform hover:-translate-y-0.5"
+          >
+            Build a Skillie ↗
+          </a>
+        </div>
+      </section>
 
-          {COLUMNS.map((col) => (
-            <div key={col.kicker}>
-              <p className="sk-font-meta text-[10px] text-sk-red font-black tracking-[0.2em] uppercase mb-6">
-                {col.kicker}
-              </p>
-              <ul className="space-y-3">
-                {col.items.map(([label, href]) => (
-                  <li key={href + label}>
-                    <Link 
-                      href={href} 
-                      className="sk-font-body text-sm text-white/50 hover:text-white transition-colors"
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-[1.4fr_1fr_1fr_1fr] sm:px-8">
+        <div>
+          <a href="https://skillies.ai" className="flex items-center gap-2.5" aria-label="Skillies company home">
+            <span className="relative block h-6 w-[5.25rem] overflow-hidden brightness-0 invert">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/skillies-logo-transparent.png" alt="Skillies.AI" className="absolute left-0 top-0 h-auto w-[5.25rem]" />
+            </span>
+          </a>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#FAF6EE]/58">
+            Useful AI and practical learning, built from Malappuram for work that happens here.
+          </p>
         </div>
 
-        {/* Bottom Strip */}
-        <div className="mt-24 md:mt-32 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="sk-font-meta text-[10px] text-white/20 font-bold uppercase tracking-widest">
-            © {new Date().getFullYear()} Skillies.AI · Kerala, India
-          </p>
-          <p className="sk-font-display-italic text-white/30 text-sm">
-            Earn while you sleep.
-          </p>
+        <FooterColumn
+          title="Products"
+          links={[
+            ["Skillies Agents", "https://agents.skillies.ai"],
+            ["Skillies Voice", "https://voice.skillies.ai"],
+            ["Skillies School", "/skillies-school"],
+            ["Skillies Tools", "/tools"],
+          ]}
+        />
+        <FooterColumn
+          title="Explore"
+          links={[
+            ["Company", "https://skillies.ai"],
+            ["Agents pricing", "https://agents.skillies.ai/pricing"],
+            ["Voice playground", "https://voice.skillies.ai/playground"],
+            ["Student sign in", "/login"],
+          ]}
+        />
+        <FooterColumn
+          title="Company"
+          links={[
+            ["Email Ehsan", "mailto:ehsan@skillies.ai"],
+            ["Privacy", "/privacy"],
+            ["Terms", "/terms"],
+            ["Refund policy", "/refund"],
+          ]}
+        />
+      </div>
+
+      <div className="border-t border-[#FAF6EE]/14">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-5 py-5 text-xs text-[#FAF6EE]/42 sm:px-8">
+          <span>© {new Date().getFullYear()} Skillies AI</span>
+          <span>Made in Malappuram, Kerala</span>
         </div>
       </div>
     </footer>
+  );
+}
+
+function FooterColumn({
+  title,
+  links,
+}: {
+  title: string;
+  links: Array<[string, string]>;
+}) {
+  return (
+    <div>
+      <div className="text-sm font-semibold">{title}</div>
+      <div className="mt-4 grid gap-2.5 text-sm text-[#FAF6EE]/58">
+        {links.map(([label, href]) => (
+          <a key={href} href={href} className="transition-colors hover:text-[#FAF6EE]">
+            {label}
+          </a>
+        ))}
+      </div>
+    </div>
   );
 }

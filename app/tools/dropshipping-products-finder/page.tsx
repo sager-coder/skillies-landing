@@ -12,7 +12,9 @@ import FooterEditorial from "@/components/design/FooterEditorial";
 import ProductFinder from "@/components/tools/ProductFinder";
 
 export const metadata: Metadata = {
-  title: "Winning Products Finder · What's winning on Amazon US · Skillies",
+  title: {
+    absolute: "Winning Products Finder · What's winning on Amazon US · Skillies",
+  },
   description:
     "Products trend China → USA → India. Describe a product and scan live Amazon US data for what's selling now with weak/no-name brands and mediocre reviews — the exact profile that gets imported into India next. Books excluded. 3 free searches.",
 };
@@ -39,16 +41,16 @@ export default function ProductFinderPage() {
         .pf-kicker {
           display:inline-flex; align-items:center; gap:8px;
           padding:7px 14px; border-radius:999px;
-          background:rgba(217,52,43,0.08); color:#d9342b;
+          background:rgba(196,68,42,0.08); color:#c4442a;
           font-size:11.5px; font-weight:700; letter-spacing:0.10em;
           margin-bottom:18px;
         }
         .pf-h1 {
           font-weight:900; font-size:clamp(34px,5vw,60px);
-          line-height:1.03; letter-spacing:-0.04em; color:#141414; margin:0;
+          line-height:1.03; letter-spacing:-0.04em; color:#1f3a2e; margin:0;
         }
         .pf-lede {
-          font-size:16px; font-weight:500; color:#14141499;
+          font-size:16px; font-weight:500; color:#1f3a2e99;
           line-height:1.6; margin:18px auto 0; max-width:620px;
         }
         .pf-flow {
@@ -57,19 +59,19 @@ export default function ProductFinderPage() {
         }
         @media (max-width:720px){ .pf-flow{ grid-template-columns:1fr; } }
         .pf-flow-card {
-          background:#fff; border:1.5px solid #e7dcc4; border-radius:14px;
+          background:#fff; border:1.5px solid #ded3bf; border-radius:14px;
           padding:18px 20px; text-align:left;
         }
-        .pf-flow-k { font-size:11px; font-weight:800; letter-spacing:0.14em; color:#d9342b; }
-        .pf-flow-t { font-size:17px; font-weight:800; color:#141414; margin:6px 0 4px; }
-        .pf-flow-d { font-size:13.5px; color:#14141499; line-height:1.5; }
+        .pf-flow-k { font-size:11px; font-weight:800; letter-spacing:0.14em; color:#c4442a; }
+        .pf-flow-t { font-size:17px; font-weight:800; color:#1f3a2e; margin:6px 0 4px; }
+        .pf-flow-d { font-size:13.5px; color:#1f3a2e99; line-height:1.5; }
         .pf-sig {
           display:grid; grid-template-columns:repeat(2,1fr); gap:16px;
         }
         @media (max-width:720px){ .pf-sig{ grid-template-columns:1fr; } }
         .pf-sig-card {
-          background:#fff; border:1px solid rgba(20,20,20,0.1);
-          border-left:4px solid #c9a24e; border-radius:12px; padding:20px 22px;
+          background:#fff; border:1px solid rgba(31,58,46,0.1);
+          border-left:4px solid #c4442a; border-radius:12px; padding:20px 22px;
         }
       `}</style>
 
@@ -81,7 +83,7 @@ export default function ProductFinderPage() {
           <h1 className="pf-h1">
             What&apos;s winning in the US.
             <br />
-            <span style={{ color: "#d9342b" }}>Before it hits India.</span>
+            <span style={{ color: "#c4442a" }}>Before it hits India.</span>
           </h1>
           <p className="pf-lede">
             Products trend <strong>China → USA → India</strong>. We scan live Amazon US
@@ -114,15 +116,15 @@ export default function ProductFinderPage() {
         <div className="sk-container max-w-[1000px]">
           <div className="text-center mb-10">
             <span className="pf-kicker">✕ THE SIGNALS</span>
-            <h2 style={{ fontSize: "clamp(24px,3vw,36px)", fontWeight: 900, color: "#141414", letterSpacing: "-0.03em", margin: 0 }}>
+            <h2 style={{ fontSize: "clamp(24px,3vw,36px)", fontWeight: 900, color: "#1f3a2e", letterSpacing: "-0.03em", margin: 0 }}>
               The profile we hunt for
             </h2>
           </div>
           <div className="pf-sig">
             {SIGNALS.map((s) => (
               <div key={s.t} className="pf-sig-card">
-                <div style={{ fontSize: 17, fontWeight: 800, color: "#141414", marginBottom: 6 }}>{s.t}</div>
-                <div style={{ fontSize: 14, color: "#14141499", lineHeight: 1.55 }}>{s.d}</div>
+                <div style={{ fontSize: 17, fontWeight: 800, color: "#1f3a2e", marginBottom: 6 }}>{s.t}</div>
+                <div style={{ fontSize: 14, color: "#1f3a2e99", lineHeight: 1.55 }}>{s.d}</div>
               </div>
             ))}
           </div>

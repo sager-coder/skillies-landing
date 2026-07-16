@@ -6,6 +6,10 @@ import type { Metadata } from "next";
  * canonical /for/<vertical> landing pages (still followable for crawl).
  */
 export const metadata: Metadata = {
+  title: {
+    default: "Skillies live demos",
+    template: "%s",
+  },
   robots: { index: false, follow: true },
 };
 

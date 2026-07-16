@@ -62,17 +62,20 @@ export default function VerticalDemoLayout({ config }: { config: VerticalDemoCon
           }}
         >
           <Link
-            href="/"
+            href="https://skillies.ai"
             style={{
-              fontFamily: "var(--font-space-grotesk), Georgia, serif",
-              fontSize: 18,
-              fontWeight: 600,
-              letterSpacing: "-0.02em",
+              display: "flex",
+              alignItems: "center",
+              gap: 9,
               color: "var(--sk-ink)",
               textDecoration: "none",
             }}
           >
-            SKILLIES<span style={{ color: "var(--sk-red)" }}>.AI</span>
+            <span style={{ position: "relative", display: "block", height: 24, width: 84, overflow: "hidden" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/skillies-logo-transparent.png" alt="Skillies.AI" style={{ position: "absolute", left: 0, top: 0, height: "auto", width: 84 }} />
+            </span>
+            <span style={{ borderLeft: "1px solid rgba(31,58,46,.2)", paddingLeft: 9, fontFamily: "ui-monospace, monospace", fontSize: 9, fontWeight: 700, letterSpacing: ".15em", textTransform: "uppercase", color: "rgba(31,58,46,.52)" }}>Demo</span>
           </Link>
           <div
             style={{
@@ -138,9 +141,9 @@ export default function VerticalDemoLayout({ config }: { config: VerticalDemoCon
             maxWidth: "60ch",
           }}
         >
-          The agent below is a generic-but-vertical-tuned version. Production
-          agents train on YOUR business knowledge, integrate with YOUR CRM, and
-          operate on YOUR WhatsApp Business API. Same engine, your data.
+          This is a generic, vertical-tuned sandbox. A production Skillie learns
+          your approved business knowledge, follows your boundaries and connects
+          to the tools you choose. Same working pattern, your context.
         </p>
       </section>
 

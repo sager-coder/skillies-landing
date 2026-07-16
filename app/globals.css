@@ -59,15 +59,15 @@
      reference the legacy aliases above. */
 
   /* Core brand */
-  --sk-cream:   #FAF5EB;
-  --sk-ink:     #141414;
-  --sk-red:     #D9342B;
+  --sk-cream:   #FAF6EE;
+  --sk-ink:     #1F3A2E;
+  --sk-red:     #C4442A;
   --sk-ochre:   #C9A06B;
-  --sk-ink60:   rgba(20, 20, 20, 0.6);
-  --sk-ink40:   rgba(20, 20, 20, 0.4);
-  --sk-ink20:   rgba(20, 20, 20, 0.2);
-  --sk-ink10:   rgba(20, 20, 20, 0.1);
-  --sk-hairline: rgba(20, 20, 20, 0.1);
+  --sk-ink60:   rgba(31, 58, 46, 0.6);
+  --sk-ink40:   rgba(31, 58, 46, 0.4);
+  --sk-ink20:   rgba(31, 58, 46, 0.2);
+  --sk-ink10:   rgba(31, 58, 46, 0.1);
+  --sk-hairline: rgba(31, 58, 46, 0.1);
 
   /* Vertical accent palettes — applied via per-page wrapper class */
   --sk-realestate-slate:    #5C6670;

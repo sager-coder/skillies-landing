@@ -20,11 +20,7 @@
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_NICHE_API_URL ||
-  (typeof window !== "undefined" && window.location.hostname === "localhost"
-    ? "http://127.0.0.1:8765"
-    : "https://skillies-kdp-niche-finder.onrender.com");
+const API_URL = "/tool-api";
 
 // Separate localStorage namespace so a Products license never collides
 // with a KDP license in the same browser.
