@@ -11,11 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       lastModified: now,
     },
-    {
-      url: `${base}/tools/dropshipping-products-finder`,
-      priority: 0.8,
-      lastModified: now,
-    },
     { url: `${base}/privacy`, priority: 0.2 },
     { url: `${base}/terms`, priority: 0.2 },
     { url: `${base}/refund`, priority: 0.2 },

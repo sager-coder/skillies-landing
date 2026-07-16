@@ -66,7 +66,7 @@ const nextConfig: NextConfig = {
   /**
    * Keep the public tools same-origin. The Render service intentionally has a
    * narrow CORS allowlist; proxying through this host lets both the KDP and
-   * Product Finder work on the School domain and its production fallback
+   * KDP Niche Finder work on the School domain and its production fallback
    * without widening that service to arbitrary browser origins.
    */
   async rewrites() {
@@ -107,6 +107,13 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      // Founder-confirmed abandoned (2026-07-16). Preserve old bookmarks
+      // without advertising or serving the retired Product Finder surface.
+      {
+        source: "/tools/dropshipping-products-finder",
+        destination: "/tools",
+        permanent: true,
+      },
       { source: "/consultation", destination: "/pricing", permanent: true },
       { source: "/consultation/:path*", destination: "/pricing", permanent: true },
       { source: "/workshop", destination: "/skillies-school", permanent: true },
