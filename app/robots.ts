@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/dashboard", "/api/", "/login", "/login/verify"],
       },
     ],
-    sitemap: "https://skillies.ai/sitemap.xml",
-    host: "https://skillies.ai",
+    sitemap: "https://school.skillies.ai/sitemap.xml",
+    host: "https://school.skillies.ai",
   };
 }

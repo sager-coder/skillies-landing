@@ -101,8 +101,6 @@ const nextConfig: NextConfig = {
       { source: "/program/:path*", destination: "/skillies-school", permanent: true },
       { source: "/mentorship", destination: "/skillies-school", permanent: true },
       { source: "/mentorship/:path*", destination: "/skillies-school", permanent: true },
-      { source: "/courses", destination: "/skillies-school", permanent: true },
-      { source: "/courses/:path*", destination: "/skillies-school", permanent: true },
       // NOTE: /learn/:path* used to redirect to /skillies-school back when
       // consumer LMS routes were retired in the 2026-05 B2B pivot. The
       // LMS has since been rebuilt under /learn/[courseId] — keeping the

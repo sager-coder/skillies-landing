@@ -23,10 +23,10 @@ export default function CoursesGrid({
         style={{
           padding: "64px 24px",
           textAlign: "center",
-          color: "#6B7280",
-          background: "white",
-          borderRadius: 20,
-          border: "1px dashed rgba(26,26,26,0.12)",
+          color: "rgba(31,58,46,.6)",
+          background: "#FAF6EE",
+          borderRadius: 14,
+          border: "1px dashed rgba(31,58,46,0.25)",
         }}
       >
         <div
@@ -35,7 +35,7 @@ export default function CoursesGrid({
             letterSpacing: "0.32em",
             textTransform: "uppercase",
             fontWeight: 700,
-            color: "#C62828",
+            color: "#C4442A",
             marginBottom: 8,
           }}
         >
