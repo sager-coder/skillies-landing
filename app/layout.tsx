@@ -41,25 +41,24 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
-  themeColor: "#FAF5EB",
+  themeColor: "#FAF6EE",
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://skillies.ai"),
-  title: "Skillies.AI — AI sales workers for Indian businesses",
+  metadataBase: new URL("https://school.skillies.ai"),
+  title: {
+    default: "Skillies School · Practical skills, honestly taught",
+    template: "%s · Skillies School",
+  },
   description:
-    "AI sales workers for Indian businesses — Skillies builds per-vertical AI workers that close leads on WhatsApp and Instagram DMs in 5 Indian languages. Tools don't sell. Workers do.",
+    "Practical, founder-taught learning from Skillies. Start with the Amazon KDP methodology behind 63 published books and ₹8,71,982 in royalties.",
   keywords: [
-    "AI sales agent India",
-    "WhatsApp AI for business",
-    "AI for real estate India",
-    "AI for hajj umrah",
-    "AI sales worker",
-    "Skillies.AI",
-    "AI for insurance",
-    "AI for study abroad",
-    "AI for coaching institutes",
-    "AI for modular kitchen",
+    "Amazon KDP course India",
+    "Amazon KDP Kerala",
+    "self publishing course",
+    "Skillies School",
+    "KDP royalties",
+    "online publishing course",
   ],
   icons: {
     icon: [
@@ -69,26 +68,26 @@ export const metadata: Metadata = {
     apple: "/brand/skillies-icon-400.png",
   },
   openGraph: {
-    title: "Skillies.AI — Tools don't sell. Workers do.",
+    title: "Skillies School · Learn the work behind the royalty",
     description:
-      "AI sales workers for Indian businesses. Built per-vertical, in 5 Indian languages.",
-    url: "https://skillies.ai",
-    siteName: "Skillies.AI",
+      "A practical Amazon KDP curriculum built from 63 published books — honest expectations and founder-taught context.",
+    url: "https://school.skillies.ai",
+    siteName: "Skillies School",
     type: "website",
     images: [
       {
         url: "/brand/skillies-meta-app-icon.png",
         width: 1200,
         height: 630,
-        alt: "Skillies — AI sales workers for Indian businesses",
+        alt: "Skillies School",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Skillies.AI — Tools don't sell. Workers do.",
+    title: "Skillies School · Learn the work behind the royalty",
     description:
-      "AI sales workers for Indian businesses, built per-vertical, in 5 Indian languages.",
+      "Practical, founder-taught learning with honest expectations.",
     images: ["/brand/skillies-meta-app-icon.png"],
   },
 };

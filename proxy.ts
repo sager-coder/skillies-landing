@@ -6,6 +6,46 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
 export async function proxy(req: NextRequest) {
+  const path = req.nextUrl.pathname;
+  const requestHost = (
+    req.headers.get("x-forwarded-host") ??
+    req.headers.get("host") ??
+    ""
+  )
+    .split(":")[0]
+    .toLowerCase();
+  const configuredSchoolHost = (
+    process.env.SCHOOL_LOCAL_HOST ?? "school.skillies.ai"
+  ).toLowerCase();
+  const isSchoolHost =
+    requestHost === configuredSchoolHost || requestHost === `www.${configuredSchoolHost}`;
+
+  // school.skillies.ai gets clean public URLs while the established route
+  // tree remains mounted at /skillies-school internally. Portal, learning,
+  // admin, API and legal routes stay untouched.
+  if (isSchoolHost) {
+    if (path === "/skillies-school" || path.startsWith("/skillies-school/")) {
+      const canonical = req.nextUrl.clone();
+      canonical.pathname = path.slice("/skillies-school".length) || "/";
+      return NextResponse.redirect(canonical, 308);
+    }
+
+    if (path === "/" || path === "/courses" || path.startsWith("/courses/")) {
+      const internal = req.nextUrl.clone();
+      internal.pathname =
+        path === "/" ? "/skillies-school" : `/skillies-school${path}`;
+      return NextResponse.rewrite(internal);
+    }
+
+    if (path === "/pricing") {
+      return NextResponse.redirect("https://agents.skillies.ai/pricing", 308);
+    }
+  } else if (path === "/courses" || path.startsWith("/courses/")) {
+    const legacy = req.nextUrl.clone();
+    legacy.pathname = `/skillies-school${path}`;
+    return NextResponse.redirect(legacy, 308);
+  }
+
   const res = NextResponse.next({ request: req });
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -31,8 +71,6 @@ export async function proxy(req: NextRequest) {
 
   const { data } = await supabase.auth.getUser();
   const user = data.user;
-  const path = req.nextUrl.pathname;
-
   // Protect /learn
   if (path.startsWith("/learn") && !user) {
     const loginUrl = new URL("/login", req.url);
@@ -95,15 +133,6 @@ export async function proxy(req: NextRequest) {
 
 export const config = {
   matcher: [
-    "/learn/:path*",
-    "/admin/:path*",
-    // /ehsan + /my-tasks are matched ONLY so the proxy refreshes their
-    // Supabase session cookies (Server Components can't write cookies, so
-    // without this the access token would expire and force a re-login).
-    // There's no redirect block for them below — they self-gate on the
-    // page (show their own username/password login when signed out).
-    "/ehsan/:path*",
-    "/my-tasks/:path*",
-    "/login",
+    "/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|pdf)$).*)",
   ],
 };

@@ -22,14 +22,9 @@ export default function CoursesSection({
   userPhone?: string | null;
 }) {
   return (
-    <section id="courses" className="sk-section relative">
+    <section id="courses" className="relative border-b border-[#1F3A2E]/15 bg-[#FFFDF8] py-20 sm:py-24">
       <div className="sk-container">
-        <p
-          className="sk-font-meta mb-3"
-          style={{ color: "var(--sk-red)" }}
-        >
-          COURSES · ALL OF THEM
-        </p>
+        <p className="school-kicker mb-3">Current courses</p>
         <div
           style={{
             display: "flex",
@@ -41,10 +36,12 @@ export default function CoursesSection({
           }}
         >
           <h2
-            className="sk-font-section max-w-[24ch]"
+            className="school-editorial max-w-[24ch]"
             style={{
-              fontSize: "var(--sk-text-h2)",
-              color: "var(--sk-ink)",
+              fontSize: "clamp(3rem, 5vw, 4.25rem)",
+              color: "#1F3A2E",
+              lineHeight: 1,
+              letterSpacing: "-0.03em",
               margin: 0,
             }}
           >
@@ -54,7 +51,7 @@ export default function CoursesSection({
             className="sk-font-body"
             style={{
               fontSize: "1rem",
-              color: "var(--sk-ink60)",
+              color: "rgba(31,58,46,.6)",
               maxWidth: "42ch",
               margin: 0,
             }}

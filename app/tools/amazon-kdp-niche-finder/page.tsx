@@ -1,12 +1,9 @@
 /**
  * /tools/amazon-kdp-niche-finder · marketing landing for the KDP Niche
  * Finder, hosted on skillies.ai itself. The actual search/license/PayPal
- * app runs as a separate FastAPI service; this page leads visitors there
- * via the "Run a search" CTA.
- *
- * Set NEXT_PUBLIC_NICHE_APP_URL in Vercel env to wherever the FastAPI app
- * is deployed (Render / Railway / Fly). Until then, the CTA points to
- * the local dev URL so the page is functional in development.
+ * app runs as a separate FastAPI service and is reached through the
+ * same-origin /tool-api proxy so the public Vercel hosts share one safe,
+ * reliable integration path.
  */
 import type { Metadata } from "next";
 import TopNav from "@/components/design/TopNav";
@@ -15,14 +12,13 @@ import KdpDiscoveryDiagram from "@/components/tools/KdpDiscoveryDiagram";
 import KdpNicheFinder from "@/components/tools/KdpNicheFinder";
 
 export const metadata: Metadata = {
-  title:
-    "Amazon KDP Niche Finder · 8 high-probability sales signals · Skillies",
+  title: {
+    absolute:
+      "Amazon KDP Niche Finder · 8 high-probability sales signals · Skillies",
+  },
   description:
     "Eight tested high-probability signals for KDP self-publishers — bad reviews still selling, premium niches with no competition, top-10k BSR sleepers, year-stamped annuals, and more. Pick a signal, describe your topic, get 20 real Amazon listings already selling against it.",
 };
-
-const APP_URL =
-  process.env.NEXT_PUBLIC_NICHE_APP_URL || "http://127.0.0.1:8765/";
 
 const SIGNALS: Array<{
   num: string;
@@ -129,8 +125,8 @@ export default function AmazonKdpNicheFinderPage() {
           gap: 8px;
           padding: 7px 14px 7px 12px;
           border-radius: 999px;
-          background: rgba(217, 52, 43, 0.08);
-          color: #d9342b;
+          background: rgba(196, 68, 42, 0.08);
+          color: #c4442a;
           font-family: var(--font-inter, Inter, sans-serif);
           font-size: 11.5px;
           font-weight: 700;
@@ -143,7 +139,7 @@ export default function AmazonKdpNicheFinderPage() {
           justify-content: center;
           width: 18px; height: 18px;
           border-radius: 50%;
-          background: #d9342b;
+          background: #c4442a;
           color: #fff;
           font-size: 11px;
           font-weight: 800;
@@ -156,23 +152,23 @@ export default function AmazonKdpNicheFinderPage() {
           font-size: clamp(40px, 4.4vw, 64px);
           line-height: 1.0;
           letter-spacing: -0.04em;
-          color: #141414;
+          color: #1f3a2e;
           margin: 0;
         }
-        .kdp-hero-h1-red { color: #d9342b; }
+        .kdp-hero-h1-red { color: #c4442a; }
 
         .kdp-hero-lede {
           font-family: var(--font-inter, Inter, sans-serif);
           font-size: 16px;
           font-weight: 500;
-          color: #14141499;
+          color: #1f3a2e99;
           line-height: 1.55;
           margin: 22px 0 0;
           max-width: 460px;
         }
         .kdp-hero-lede em {
           font-style: normal;
-          color: #141414;
+          color: #1f3a2e;
           font-weight: 600;
         }
 

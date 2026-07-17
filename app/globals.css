@@ -59,15 +59,15 @@
      reference the legacy aliases above. */
 
   /* Core brand */
-  --sk-cream:   #FAF5EB;
-  --sk-ink:     #141414;
-  --sk-red:     #D9342B;
+  --sk-cream:   #FAF6EE;
+  --sk-ink:     #1F3A2E;
+  --sk-red:     #C4442A;
   --sk-ochre:   #C9A06B;
-  --sk-ink60:   rgba(20, 20, 20, 0.6);
-  --sk-ink40:   rgba(20, 20, 20, 0.4);
-  --sk-ink20:   rgba(20, 20, 20, 0.2);
-  --sk-ink10:   rgba(20, 20, 20, 0.1);
-  --sk-hairline: rgba(20, 20, 20, 0.1);
+  --sk-ink60:   rgba(31, 58, 46, 0.6);
+  --sk-ink40:   rgba(31, 58, 46, 0.4);
+  --sk-ink20:   rgba(31, 58, 46, 0.2);
+  --sk-ink10:   rgba(31, 58, 46, 0.1);
+  --sk-hairline: rgba(31, 58, 46, 0.1);
 
   /* Vertical accent palettes — applied via per-page wrapper class */
   --sk-realestate-slate:    #5C6670;
@@ -1071,4 +1071,52 @@ html, body {
   line-height: 1.65;
   letter-spacing: -0.003em;
   color: var(--sk-ink);
+}
+
+/* Skillies School: the company paper system, with a warmer classroom layer. */
+.school-paper {
+  background-color: #FAF6EE;
+  background-image:
+    linear-gradient(rgba(31, 58, 46, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 58, 46, 0.022) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.school-sheet {
+  border: 1px solid rgba(31, 58, 46, 0.2);
+  background: #FFFDF8;
+  box-shadow: 7px 7px 0 rgba(31, 58, 46, 0.12);
+}
+
+.school-editorial {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-weight: 400;
+}
+
+.school-hand {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-style: italic;
+}
+
+.school-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: #C4442A;
+  font-size: .72rem;
+  font-weight: 750;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.school-kicker::before {
+  content: "";
+  width: 1.9rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.school-dots {
+  background-image: radial-gradient(rgba(31, 58, 46, .17) 1px, transparent 1px);
+  background-size: 18px 18px;
 }

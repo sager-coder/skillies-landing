@@ -39,9 +39,8 @@ export default function AccessCourseButton({
     fontSize: 14,
     fontWeight: 700,
     letterSpacing: "0.04em",
-    textTransform: "uppercase",
-    borderRadius: 999,
-    border: "none",
+    borderRadius: 8,
+    border: "1px solid #1F3A2E",
     cursor: "pointer",
     textDecoration: "none",
     transition: "transform 160ms ease, box-shadow 160ms ease, background 160ms ease",
@@ -49,29 +48,29 @@ export default function AccessCourseButton({
     boxShadow:
       variant === "primary"
         ? hover
-          ? "0 14px 34px rgba(198,40,40,0.30)"
-          : "0 10px 24px rgba(198,40,40,0.20)"
+          ? "3px 3px 0 #C4442A"
+          : "4px 4px 0 #C4442A"
         : undefined,
     transform: hover ? "translateY(-1px)" : undefined,
   };
 
   const primary: React.CSSProperties = {
     ...baseStyle,
-    background: hover ? "#B22020" : "#C62828",
-    color: "white",
+    background: "#1F3A2E",
+    color: "#FAF6EE",
   };
 
   const ghost: React.CSSProperties = {
     ...baseStyle,
-    background: hover ? "rgba(26,26,26,0.06)" : "transparent",
-    color: "#1A1A1A",
-    border: "1.5px solid rgba(26,26,26,0.12)",
+    background: hover ? "rgba(31,58,46,0.06)" : "transparent",
+    color: "#1F3A2E",
+    border: "1px solid rgba(31,58,46,0.25)",
   };
 
   const style = variant === "primary" ? primary : ghost;
 
   if (state.kind === "anon") {
-    const next = `/skillies-school/courses/${encodeURIComponent(state.courseId)}`;
+    const next = `/courses/${encodeURIComponent(state.courseId)}`;
     return (
       <a
         href={`/login?next=${encodeURIComponent(next)}`}

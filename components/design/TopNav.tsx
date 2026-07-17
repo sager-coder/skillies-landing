@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type Link = { href: string; label: string };
@@ -11,9 +12,11 @@ type Link = { href: string; label: string };
 // The nav sells exactly that — legacy side-projects (/tools, /skillies-school)
 // keep their URLs but stay out of the primary structure.
 const LINKS: Link[] = [
+  { href: "https://skillies.ai", label: "Company" },
   { href: "https://agents.skillies.ai", label: "Agents" },
   { href: "https://voice.skillies.ai", label: "Voice" },
-  { href: "/pricing", label: "Pricing" },
+  { href: "/skillies-school", label: "School" },
+  { href: "/tools", label: "Tools" },
 ];
 
 // When the user clicks a link that points to "/", scroll to top.
@@ -36,6 +39,7 @@ export default function TopNav({
 }: {
   cta?: { href: string; label: string };
 }) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -63,7 +67,22 @@ export default function TopNav({
   // the button without a page reload.
   useEffect(() => {
     let cancelled = false;
-    const supabase = createSupabaseBrowserClient();
+    const supabase = (() => {
+      try {
+        return createSupabaseBrowserClient();
+      } catch {
+        return null;
+      }
+    })();
+
+    if (!supabase) {
+      queueMicrotask(() => {
+        if (!cancelled) setSignedIn(false);
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
 
     // 1. Synchronous cookie probe
     try {
@@ -72,7 +91,11 @@ export default function TopNav({
           .split(";")
           .map((c) => c.trim())
           .some((c) => /^sb-[^=]*-auth-token/i.test(c));
-        if (hasToken) setSignedIn(true);
+        if (hasToken) {
+          queueMicrotask(() => {
+            if (!cancelled) setSignedIn(true);
+          });
+        }
       }
     } catch {
       /* swallow */
@@ -174,15 +197,21 @@ export default function TopNav({
       >
         <div className="sk-container flex items-center justify-between gap-8">
           <a
-            href="/"
-            aria-label="Skillies.AI — home"
-            className="relative transition-transform duration-300 hover:scale-[1.02] flex items-center h-8 md:h-10"
+            href="https://skillies.ai"
+            aria-label="Skillies company home"
+            className="flex items-center gap-2.5 transition-transform duration-300 hover:scale-[1.02]"
             onClick={closeAnd()}
           >
-            <img src="/skillies-logo-transparent.png" alt="Skillies.AI" className="h-full w-auto object-contain transform scale-[3.2] md:scale-[2.5] origin-left pointer-events-none" />
+            <span className="relative block h-6 w-[5.25rem] overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/skillies-logo-transparent.png" alt="Skillies.AI" className="absolute left-0 top-0 h-auto w-[5.25rem]" />
+            </span>
+            <span className="border-l border-[#1F3A2E]/20 pl-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#1F3A2E]/55">
+              {pathname.startsWith("/tools") ? "Tools" : pathname.startsWith("/guides") ? "Guides" : "Studio"}
+            </span>
           </a>
 
-          <div className="hidden md:flex items-center gap-10">
+          <div className="hidden md:flex items-center gap-6 lg:gap-8">
             {LINKS.map((l) => (
               <a
                 key={l.href}

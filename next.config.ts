@@ -63,6 +63,20 @@ const LEARN_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  /**
+   * Keep the public tools same-origin. The Render service intentionally has a
+   * narrow CORS allowlist; proxying through this host lets both the KDP and
+   * KDP Niche Finder work on the School domain and its production fallback
+   * without widening that service to arbitrary browser origins.
+   */
+  async rewrites() {
+    return [
+      {
+        source: "/tool-api/:path*",
+        destination: "https://skillies-kdp-niche-finder.onrender.com/:path*",
+      },
+    ];
+  },
   async headers() {
     return [
       // Tighter set first — Next applies headers from the first matching
@@ -93,6 +107,13 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      // Founder-confirmed abandoned (2026-07-16). Preserve old bookmarks
+      // without advertising or serving the retired Product Finder surface.
+      {
+        source: "/tools/dropshipping-products-finder",
+        destination: "/tools",
+        permanent: true,
+      },
       { source: "/consultation", destination: "/pricing", permanent: true },
       { source: "/consultation/:path*", destination: "/pricing", permanent: true },
       { source: "/workshop", destination: "/skillies-school", permanent: true },
@@ -101,8 +122,6 @@ const nextConfig: NextConfig = {
       { source: "/program/:path*", destination: "/skillies-school", permanent: true },
       { source: "/mentorship", destination: "/skillies-school", permanent: true },
       { source: "/mentorship/:path*", destination: "/skillies-school", permanent: true },
-      { source: "/courses", destination: "/skillies-school", permanent: true },
-      { source: "/courses/:path*", destination: "/skillies-school", permanent: true },
       // NOTE: /learn/:path* used to redirect to /skillies-school back when
       // consumer LMS routes were retired in the 2026-05 B2B pivot. The
       // LMS has since been rebuilt under /learn/[courseId] — keeping the

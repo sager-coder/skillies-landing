@@ -38,10 +38,10 @@ export default function CourseCard({
       style={{
         display: "flex",
         flexDirection: "column",
-        background: "white",
-        borderRadius: 20,
-        border: "1px solid rgba(26,26,26,0.08)",
-        boxShadow: "0 20px 50px rgba(0,0,0,0.05)",
+        background: "#FAF6EE",
+        borderRadius: 14,
+        border: "1px solid rgba(31,58,46,0.2)",
+        boxShadow: "6px 6px 0 rgba(31,58,46,0.12)",
         overflow: "hidden",
         position: "relative",
       }}
@@ -53,7 +53,7 @@ export default function CourseCard({
           position: "relative",
           background: course.thumbnail_url
             ? `url(${course.thumbnail_url}) center / cover no-repeat`
-            : "linear-gradient(135deg, #C62828 0%, #8B1A1A 100%)",
+            : "linear-gradient(135deg, #C4442A 0%, #8F3524 100%)",
           overflow: "hidden",
         }}
       >
@@ -75,7 +75,8 @@ export default function CourseCard({
                 display: "grid",
                 placeItems: "center",
                 color: "rgba(255,255,255,0.92)",
-                fontFamily: "'Space Grotesk', system-ui, sans-serif",fontSize: 64,
+                fontFamily: "var(--font-instrument-serif), Georgia, serif",
+                fontSize: 64,
                 fontWeight: 400,
                 letterSpacing: "-0.02em",
               }}
@@ -146,10 +147,11 @@ export default function CourseCard({
         <h3
           style={{
             margin: 0,
-            fontSize: 20,
-            fontWeight: 800,
             letterSpacing: "-0.01em",
-            color: "#1A1A1A",
+            color: "#1F3A2E",
+            fontFamily: "var(--font-instrument-serif), Georgia, serif",
+            fontWeight: 400,
+            fontSize: 26,
             lineHeight: 1.25,
           }}
         >
@@ -162,7 +164,7 @@ export default function CourseCard({
               margin: 0,
               fontSize: 14,
               lineHeight: 1.55,
-              color: "#6B7280",
+              color: "rgba(31,58,46,.62)",
             }}
           >
             {course.short_description}
@@ -175,7 +177,7 @@ export default function CourseCard({
             flexWrap: "wrap",
             gap: "8px 16px",
             fontSize: 12,
-            color: "#1A1A1A",
+            color: "#1F3A2E",
             marginTop: "auto",
             paddingTop: 12,
             borderTop: "1px dashed rgba(26,26,26,0.10)",
@@ -226,7 +228,7 @@ function MetaLine({ icon, label }: { icon: React.ReactNode; label: string }) {
         fontWeight: 600,
       }}
     >
-      <span style={{ display: "inline-flex", color: "#C62828" }}>{icon}</span>
+      <span style={{ display: "inline-flex", color: "#C4442A" }}>{icon}</span>
       {label}
     </span>
   );

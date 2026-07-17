@@ -22,17 +22,10 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
-// Backend URL fallback chain:
-//   1. NEXT_PUBLIC_NICHE_API_URL — set in Vercel env for permanent host
-//   2. Hardcoded Render web service URL (the production backend host)
-//      — stable across redeploys. Update if the host ever changes (e.g. moving
-//      to Fly.io). The Vercel env var should win in production anyway.
-//   3. localhost — only used during `next dev` if the env var is unset
-const API_URL =
-  process.env.NEXT_PUBLIC_NICHE_API_URL ||
-  (typeof window !== "undefined" && window.location.hostname === "localhost"
-    ? "http://127.0.0.1:8765"
-    : "https://skillies-kdp-niche-finder.onrender.com");
+// Always use the same-origin proxy configured in next.config.ts. This works in
+// both local Next.js development and production, and deliberately ignores an
+// older public Vercel env that points browsers straight at the Render origin.
+const API_URL = "/tool-api";
 
 const LS_KEY = "skillies_license_code";
 // Flag set after the visitor's first anonymous credit is consumed. Stops
@@ -286,7 +279,7 @@ export default function KdpNicheFinder() {
           setStatus({
             kind: "error",
             message:
-              "Couldn't reach the niche-finder API. Make sure NEXT_PUBLIC_NICHE_API_URL is set and the FastAPI service is reachable.",
+              "The niche finder is warming up. Try again in a moment.",
           });
         }
       }
