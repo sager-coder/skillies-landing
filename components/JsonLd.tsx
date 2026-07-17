@@ -35,7 +35,7 @@ const ORGANIZATION = {
   "@type": "Organization",
   name: "Skillies.AI",
   url: "https://skillies.ai",
-  logo: "https://skillies.ai/brand/skillies-icon-512.png",
+  logo: "https://skillies.ai/assets/img/skillies-logo.png",
   email: "ehsan@skillies.ai",
   description:
     "Skillies builds AI sales workers for Indian businesses — vertical-specific agents that close leads on WhatsApp and Instagram DMs in 5 Indian languages.",

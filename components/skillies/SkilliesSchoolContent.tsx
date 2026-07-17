@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import SkilliesLogo from "@/components/brand/SkilliesLogo";
 
 const MODULES = [
   {
@@ -32,12 +33,7 @@ export function SchoolHeader() {
     <header className="sticky top-0 z-50 border-b border-[#1F3A2E]/15 bg-[#FAF6EE]/95 backdrop-blur-xl">
       <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <a href="https://skillies.ai" className="flex items-center gap-2.5" aria-label="Skillies company home">
-          <span className="relative block h-6 w-[5.25rem] overflow-hidden">
-            {/* The source PNG has transparent canvas below the wordmark. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/skillies-logo-transparent.png" alt="Skillies.AI" className="absolute left-0 top-0 h-auto w-[5.25rem]" />
-          </span>
-          <span className="border-l border-[#1F3A2E]/20 pl-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#1F3A2E]/55">School</span>
+          <SkilliesLogo height={28} product="School" />
         </a>
         <nav className="flex items-center gap-4 text-sm sm:gap-6" aria-label="School navigation">
           <a href="#courses" className="hidden font-medium text-[#1F3A2E]/65 hover:text-[#C4442A] sm:inline">Courses</a>
@@ -55,7 +51,9 @@ export function SchoolFooter() {
     <footer className="bg-[#1F3A2E] text-[#FAF6EE]">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-[1.5fr_1fr_1fr] sm:px-8">
         <div>
-          <div className="school-editorial text-3xl">Skillies School</div>
+          <a href="https://skillies.ai" aria-label="Skillies company home">
+            <SkilliesLogo height={28} product="School" onDark />
+          </a>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#FAF6EE]/60">Practical skills, honest expectations and founder-taught context. The original Skillies chapter, kept open.</p>
         </div>
         <div>

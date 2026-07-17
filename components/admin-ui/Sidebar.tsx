@@ -13,6 +13,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import SkilliesLogo from "@/components/brand/SkilliesLogo";
 
 type NavItem = {
   href: string;
@@ -120,8 +121,7 @@ export default function Sidebar() {
           letterSpacing: "-0.01em",
         }}
       >
-        <span style={{ color: "#0A0A0A" }}>SKILLIES</span>
-        <span style={{ color: "#C62828" }}>.AI</span>
+        <SkilliesLogo height={28} />
       </Link>
 
       {/* Eyebrow */}

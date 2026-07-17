@@ -11,6 +11,7 @@ import { useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { usernameToEmail } from "@/lib/staff-auth";
 import PasswordField from "@/components/PasswordField";
+import SkilliesLogo from "@/components/brand/SkilliesLogo";
 
 export default function EhsanLogin() {
   const [username, setUsername] = useState("");
@@ -44,9 +45,7 @@ export default function EhsanLogin() {
   return (
     <main style={pageStyle}>
       <form onSubmit={submit} style={cardStyle}>
-        <div style={brandStyle}>
-          SKILLIES<span style={{ color: "#C62828" }}>.AI</span>
-        </div>
+        <SkilliesLogo height={28} product="Employee Console" />
         <div style={eyebrowStyle}>Employee Console</div>
         <h1 style={titleStyle}>Sign in</h1>
         <p style={{ margin: "-12px 0 18px", fontSize: 13.5, color: "#6B7280", lineHeight: 1.5 }}>
@@ -91,13 +90,6 @@ const cardStyle: React.CSSProperties = {
   borderRadius: 16,
   padding: 28,
   boxShadow: "0 30px 80px rgba(0,0,0,0.4)",
-};
-const brandStyle: React.CSSProperties = {
-  fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif",
-  fontWeight: 700,
-  fontSize: 18,
-  letterSpacing: "-0.01em",
-  color: "#0A0A0A",
 };
 const eyebrowStyle: React.CSSProperties = {
   marginTop: 18,

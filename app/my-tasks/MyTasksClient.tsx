@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Badge from "@/components/admin-ui/Badge";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import SkilliesLogo from "@/components/brand/SkilliesLogo";
 import {
   TICKET_STATUSES,
   BOARD_ORDER,
@@ -93,7 +94,7 @@ export default function MyTasksClient({
     <div style={pageStyle}>
       <div style={{ width: "100%", maxWidth: 1100, margin: "0 auto", padding: "0 16px" }}>
         <header style={headerStyle}>
-          <span style={brandStyle}>SKILLIES<span style={{ color: "#C62828" }}>.AI</span></span>
+          <SkilliesLogo height={27} product="Team" />
           <LogoutButton />
         </header>
 
@@ -426,7 +427,6 @@ function LogoutButton() {
 /* styles */
 const pageStyle: React.CSSProperties = { minHeight: "100vh", background: "#FAF9F7", fontFamily: "var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif", color: "#0A0A0A" };
 const headerStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 0" };
-const brandStyle: React.CSSProperties = { fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif", fontWeight: 700, fontSize: 17, letterSpacing: "-0.01em" };
 const h1Style: React.CSSProperties = { margin: 0, fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif", fontSize: 26, fontWeight: 600, letterSpacing: "-0.02em" };
 const columnStyle: React.CSSProperties = { flex: "1 0 250px", minWidth: 250, maxWidth: 360, borderRadius: 12, padding: 10, boxSizing: "border-box", transition: "background 120ms ease" };
 const colHeaderStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "space-between", padding: "2px 4px 10px" };

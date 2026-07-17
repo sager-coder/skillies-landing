@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { getVertical } from "@/lib/verticals";
 import { seoFor } from "@/lib/vertical-seo";
 
@@ -10,13 +12,17 @@ import { seoFor } from "@/lib/vertical-seo";
  */
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 
-export function ogImageFor(slug: string) {
+export async function ogImageFor(slug: string) {
   const v = getVertical(slug);
   const pack = seoFor(slug);
   const accent = v?.accent ?? "#D9342B";
   const eyebrow = (v?.label ?? "Skillies").toUpperCase();
   const headline = pack?.ogHeadline ?? v?.title ?? "AI sales workers for your business";
   const sub = pack?.ogSub ?? "An AI sales agent that captures the lead, takes the order, and closes the sale.";
+  const logoData = await readFile(
+    join(process.cwd(), "public", "skillies-logo.png"),
+    "base64",
+  );
 
   return new ImageResponse(
     (
@@ -32,11 +38,16 @@ export function ogImageFor(slug: string) {
           fontFamily: "sans-serif",
         }}
       >
-        {/* Top row: wordmark + vertical eyebrow */}
+        {/* Top row: approved company lockup + vertical eyebrow */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
-          <div style={{ display: "flex", alignItems: "center", fontSize: 34, fontWeight: 800, color: "#141414", letterSpacing: -1 }}>
-            SKILLIES<span style={{ color: "#D9342B" }}>.AI</span>
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`data:image/png;base64,${logoData}`}
+            width={198}
+            height={60}
+            alt="Skillies.AI"
+            style={{ objectFit: "contain" }}
+          />
           <div style={{ display: "flex", fontSize: 22, fontWeight: 700, letterSpacing: 4, color: accent }}>
             {eyebrow}
           </div>

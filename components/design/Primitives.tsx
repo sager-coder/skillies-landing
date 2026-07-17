@@ -1,6 +1,7 @@
 "use client";
 
 import React, { CSSProperties, ReactNode } from "react";
+import SkilliesLogo from "@/components/brand/SkilliesLogo";
 
 type Tone = "red" | "green" | "gold" | "green-light";
 
@@ -205,20 +206,7 @@ export function Wordmark({
   size?: number;
   dark?: boolean;
 }) {
-  return (
-    <div
-      style={{
-        fontWeight: 900,
-        fontSize: size,
-        letterSpacing: "-0.04em",
-        color: dark ? "white" : "#1A1A1A",
-        lineHeight: 1,
-      }}
-    >
-      SKILLIES
-      <span style={{ color: dark ? "#EF4444" : "#C62828" }}>.AI</span>
-    </div>
-  );
+  return <SkilliesLogo height={Math.max(26, size)} onDark={dark} />;
 }
 
 export function Grain({ opacity = 0.08 }: { opacity?: number }) {

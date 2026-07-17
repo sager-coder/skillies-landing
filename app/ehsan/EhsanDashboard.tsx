@@ -14,6 +14,7 @@ import Button from "@/components/admin-ui/Button";
 import Input from "@/components/admin-ui/Input";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { MIN_PASSWORD_LENGTH } from "@/lib/staff-auth";
+import SkilliesLogo from "@/components/brand/SkilliesLogo";
 import {
   STATUS_LABEL,
   PRIORITY_LABEL,
@@ -56,10 +57,7 @@ export default function EhsanDashboard({
       <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 20px" }}>
         {/* Top bar */}
         <header style={headerStyle}>
-          <div style={brandStyle}>
-            SKILLIES<span style={{ color: "#C62828" }}>.AI</span>
-            <span style={consoleTag}>Employee Console</span>
-          </div>
+          <SkilliesLogo height={28} product="Employee Console" />
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             {adminName && <span style={{ fontSize: 13, color: "#525252" }}>{adminName}</span>}
             <LogoutButton />
@@ -360,8 +358,6 @@ function timeIST(iso: string): string {
 
 const pageStyle: React.CSSProperties = { minHeight: "100vh", background: "#FAF9F7", fontFamily: "var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif", color: "#0A0A0A" };
 const headerStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 0", borderBottom: "1px solid rgba(17,24,39,0.08)" };
-const brandStyle: React.CSSProperties = { display: "flex", alignItems: "center", gap: 8, fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif", fontWeight: 700, fontSize: 18, letterSpacing: "-0.01em" };
-const consoleTag: React.CSSProperties = { fontFamily: "var(--font-inter), Inter, sans-serif", fontSize: 10, fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: "#A3A3A3", border: "1px solid rgba(17,24,39,0.12)", borderRadius: 999, padding: "2px 8px" };
 const tabsWrap: React.CSSProperties = { display: "inline-flex", gap: 4, padding: 4, background: "rgba(17,24,39,0.04)", borderRadius: 10, marginTop: 20 };
 const tabBtn = (active: boolean): React.CSSProperties => ({ padding: "8px 18px", borderRadius: 8, border: "none", background: active ? "white" : "transparent", color: active ? "#0A0A0A" : "#525252", fontSize: 14, fontWeight: 600, cursor: "pointer", boxShadow: active ? "0 1px 2px rgba(0,0,0,0.06)" : "none" });
 const mutedStyle: React.CSSProperties = { fontSize: 13, color: "#A3A3A3", margin: 0, lineHeight: 1.55 };

@@ -9,6 +9,7 @@ import { useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { usernameToEmail } from "@/lib/staff-auth";
 import PasswordField from "@/components/PasswordField";
+import SkilliesLogo from "@/components/brand/SkilliesLogo";
 
 export default function EmployeeLogin() {
   const [username, setUsername] = useState("");
@@ -42,9 +43,7 @@ export default function EmployeeLogin() {
   return (
     <main style={pageStyle}>
       <form onSubmit={submit} style={cardStyle}>
-        <div style={brandStyle}>
-          SKILLIES<span style={{ color: "#C62828" }}>.AI</span>
-        </div>
+        <SkilliesLogo height={28} product="Team" />
         <h1 style={titleStyle}>Your tasks</h1>
         <p style={subStyle}>Sign in with the username and password your manager gave you.</p>
 
@@ -73,7 +72,6 @@ export default function EmployeeLogin() {
 
 const pageStyle: React.CSSProperties = { minHeight: "100vh", display: "grid", placeItems: "center", padding: 24, background: "#FAF9F7", fontFamily: "var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif" };
 const cardStyle: React.CSSProperties = { width: "100%", maxWidth: 380, background: "white", borderRadius: 16, padding: 28, border: "1px solid rgba(17,24,39,0.08)", boxShadow: "0 12px 40px rgba(0,0,0,0.08)" };
-const brandStyle: React.CSSProperties = { fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif", fontWeight: 700, fontSize: 18, letterSpacing: "-0.01em", color: "#0A0A0A" };
 const titleStyle: React.CSSProperties = { margin: "18px 0 4px", fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif", fontSize: 26, fontWeight: 600, letterSpacing: "-0.02em", color: "#0A0A0A" };
 const subStyle: React.CSSProperties = { margin: "0 0 18px", fontSize: 13.5, color: "#6B7280", lineHeight: 1.5 };
 const labelStyle: React.CSSProperties = { display: "block", fontSize: 12, fontWeight: 600, color: "#525252", marginBottom: 6 };
