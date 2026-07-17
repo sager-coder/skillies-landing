@@ -39,7 +39,6 @@ export const metadata: Metadata = {
     url: "https://skillies.ai/for",
     siteName: "Skillies.AI",
     type: "website",
-    images: [{ url: "/brand/skillies-meta-app-icon.png", width: 1200, height: 630, alt: "Skillies for Business" }],
   },
 };
 

@@ -1120,3 +1120,9 @@ html, body {
   background-image: radial-gradient(rgba(31, 58, 46, .17) 1px, transparent 1px);
   background-size: 18px 18px;
 }
+
+@media (max-width: 360px) {
+  .school-paper header .skillies-logo-product {
+    display: none;
+  }
+}

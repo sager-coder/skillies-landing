@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 
 import FooterEditorial from "@/components/design/FooterEditorial";
+import SkilliesLogo from "@/components/brand/SkilliesLogo";
 import DemoBrandedChat from "../_components/DemoBrandedChat";
 import PasswordGate from "../_components/PasswordGate";
 import { cookieNameFor, verifyToken } from "@/lib/demo-auth";
@@ -103,7 +104,7 @@ export default async function AgasthyamDemoPage({
               flexShrink: 0,
             }}
           >
-            SKILLIES<span style={{ color: RED }}>.AI</span>
+            <SkilliesLogo height={28} />
           </Link>
           <span
             className="vn-topbar-tag"

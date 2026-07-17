@@ -1,5 +1,7 @@
 "use client";
 
+import SkilliesLogo from "@/components/brand/SkilliesLogo";
+
 /**
  * Compact estate footer for the older Skillies pages that still share this
  * application (tools, demos, guides and the retained portal surfaces).
@@ -34,10 +36,7 @@ export default function FooterEditorial() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-[1.4fr_1fr_1fr_1fr] sm:px-8">
         <div>
           <a href="https://skillies.ai" className="flex items-center gap-2.5" aria-label="Skillies company home">
-            <span className="relative block h-6 w-[5.25rem] overflow-hidden brightness-0 invert">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/skillies-logo-transparent.png" alt="Skillies.AI" className="absolute left-0 top-0 h-auto w-[5.25rem]" />
-            </span>
+            <SkilliesLogo height={28} onDark />
           </a>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#FAF6EE]/58">
             Useful AI and practical learning, built from Malappuram for work that happens here.

@@ -9,6 +9,7 @@
 import Link from "next/link";
 import DemoBrandedChat from "./DemoBrandedChat";
 import FooterEditorial from "@/components/design/FooterEditorial";
+import SkilliesLogo from "@/components/brand/SkilliesLogo";
 
 export type VerticalDemoConfig = {
   agentId: string;
@@ -71,11 +72,7 @@ export default function VerticalDemoLayout({ config }: { config: VerticalDemoCon
               textDecoration: "none",
             }}
           >
-            <span style={{ position: "relative", display: "block", height: 24, width: 84, overflow: "hidden" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/skillies-logo-transparent.png" alt="Skillies.AI" style={{ position: "absolute", left: 0, top: 0, height: "auto", width: 84 }} />
-            </span>
-            <span style={{ borderLeft: "1px solid rgba(31,58,46,.2)", paddingLeft: 9, fontFamily: "ui-monospace, monospace", fontSize: 9, fontWeight: 700, letterSpacing: ".15em", textTransform: "uppercase", color: "rgba(31,58,46,.52)" }}>Demo</span>
+            <SkilliesLogo height={26} product="Demo" />
           </Link>
           <div
             style={{

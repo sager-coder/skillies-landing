@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import SkilliesLogo from "@/components/brand/SkilliesLogo";
 
 type Link = { href: string; label: string };
 
@@ -202,13 +203,10 @@ export default function TopNav({
             className="flex items-center gap-2.5 transition-transform duration-300 hover:scale-[1.02]"
             onClick={closeAnd()}
           >
-            <span className="relative block h-6 w-[5.25rem] overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/skillies-logo-transparent.png" alt="Skillies.AI" className="absolute left-0 top-0 h-auto w-[5.25rem]" />
-            </span>
-            <span className="border-l border-[#1F3A2E]/20 pl-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#1F3A2E]/55">
-              {pathname.startsWith("/tools") ? "Tools" : pathname.startsWith("/guides") ? "Guides" : "Studio"}
-            </span>
+            <SkilliesLogo
+              height={28}
+              product={pathname.startsWith("/tools") ? "Tools" : pathname.startsWith("/guides") ? "Guides" : "Studio"}
+            />
           </a>
 
           <div className="hidden md:flex items-center gap-6 lg:gap-8">
